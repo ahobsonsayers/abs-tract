@@ -70,7 +70,7 @@ func (c *Client) Search(ctx context.Context, title string, author *string) ([]Bo
 		parameters["inauthor"] = *author
 	}
 
-	htmlResponse, err := c.get(ctx, "s", parameters)
+	htmlResponse, err := c.get(ctx, "gp/aw/s", parameters)
 	if err != nil {
 		return nil, err
 	}
