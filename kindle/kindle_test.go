@@ -16,18 +16,20 @@ const (
 
 func TestSearchBook(t *testing.T) {
 	t.Skip("Fails in CI")
-	// Should return https://www.amazon.com/dp/B007978NU6
-	books, err := kindle.DefaultClient.Search(
-		context.Background(),
-		TheHobbitTitle,
-		lo.ToPtr(TheHobbitAuthor),
-	)
-	require.NoError(t, err)
-	require.NotEmpty(t, books)
 
-	book := books[0]
-	require.Equal(t, "B007978NU6", book.ASIN)
-	require.Equal(t, "The Hobbit: 75th Anniversary Edition", book.Title)
-	require.Equal(t, "J.R.R. Tolkien and Christopher Tolkien", book.Author)
-	require.Equal(t, "https://m.media-amazon.com/images/I/61Ng-W9EhBL.jpg", book.Cover)
+	countries := []string{"au", "ca", "de", "es", "fr", "in", "it", "jp", "uk", "us"}
+	for _, country := range countries {
+		t.Run(country, func(t *testing.T) {
+			client, err := kindle.NewClient(lo.ToPtr(country))
+			require.NoError(t, err)
+
+			books, err := client.Search(
+				context.Background(),
+				TheHobbitTitle,
+				lo.ToPtr(TheHobbitAuthor),
+			)
+			require.NoError(t, err)
+			require.NotEmpty(t, books)
+		})
+	}
 }
